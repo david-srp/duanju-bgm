@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 短剧 BGM 月度榜单 | 爆款商用配乐合集</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0f0f1a;
+    color: #e0e0e0;
+    line-height: 1.6;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 60px 20px 40px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #e94560, #f39c12, #e94560);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    animation: shine 3s linear infinite;
+  }
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+  .hero p {
+    color: #8892b0;
+    font-size: 0.95rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #e94560;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: #8892b0;
+    margin-top: 2px;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+  .category {
+    margin-bottom: 50px;
+  }
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(233, 69, 96, 0.3);
+  }
+  .category-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .category-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+  .category-count {
+    margin-left: auto;
+    background: rgba(233, 69, 96, 0.15);
+    color: #e94560;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .track-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+  }
+  .track-card:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(233, 69, 96, 0.3);
+    transform: translateY(-2px);
+  }
+  .track-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+  }
+  .track-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e94560, #f39c12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .track-meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .track-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 2px;
+  }
+  .track-style {
+    font-size: 0.8rem;
+    color: #8892b0;
+  }
+  .track-status {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .status-found {
+    background: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+  }
+  .status-missing {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+  }
+  audio {
+    width: 100%;
+    height: 36px;
+    border-radius: 8px;
+  }
+  audio::-webkit-media-controls-panel {
+    background: rgba(0,0,0,0.3);
+  }
+  .track-desc {
+    font-size: 0.85rem;
+    color: #a0a0b0;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255,255,255,0.08);
+    line-height: 1.5;
+  }
+  .missing-note {
+    font-size: 0.8rem;
+    color: #e74c3c;
+    margin-top: 8px;
+    font-style: italic;
+  }
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #555;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  footer a {
+    color: #e94560;
+    text-decoration: none;
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.5rem; }
+    .stats { gap: 20px; }
+    .stat-num { font-size: 1.4rem; }
+    .track-info { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>2026 短剧 BGM 月度榜单</h1>
+  <p>20 首爆款商用配乐 · 覆盖全赛道 · 剧组高频在用</p>
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-num">20</div>
+      <div class="stat-label">首 BGM</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7</div>
+      <div class="stat-label">大赛道</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="foundCount">-</div>
+      <div class="stat-label">已找到</div>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="trackList">
+  <!-- 曲目卡片由 JS 渲染 -->
+</div>
+
+<footer>
+  数据来源：曲多多内部授权数据 + 全网爆剧 BGM 使用频次统计<br>
+  原文：<a href="https://www.cnblogs.com/quduoduo/p/20029733" target="_blank">博客园</a>
+</footer>
+
+<script>
+window.trackUrls = {
+  "Fame game": "https://assets.yesy.site/f/other/2026/11/oyi663fr.mp3",
+  "Taj mahal lounge": "https://assets.yesy.site/f/other/2026/11/1pb9nn9i.mp3",
+  "Flashback": "https://assets.yesy.site/f/other/2026/11/id36jd6z.mp3",
+  "Ipsissimus complex": "https://assets.yesy.site/f/other/2026/11/kvhmq56p.mp3",
+  "Flying Birds": "https://assets.yesy.site/f/other/2026/11/teahhieu.mp3",
+  "Reflected nova": "https://assets.yesy.site/f/other/2026/11/epgn9wr1.mp3",
+  "书生折扇画歪了": "https://assets.yesy.site/f/other/2026/11/feqj7b8j.mp3",
+  "Urgency": "https://assets.yesy.site/f/other/2026/11/g5l9yuyw.mp3",
+  "Hold your breath": "https://assets.yesy.site/f/other/2026/11/he86rhyp.mp3",
+  "Random act of kindness": "https://assets.yesy.site/f/other/2026/11/6v54nx7q.mp3",
+  "Dark Whisper": "https://assets.yesy.site/f/other/2026/11/lhmtc48g.mp3",
+  "It means i am home": "https://assets.yesy.site/f/other/2026/11/4tnf23es.mp3",
+  "Beyond": "https://assets.yesy.site/f/other/2026/11/46woxhxy.mp3",
+  "A new energy": "https://assets.yesy.site/f/other/2026/11/q3kfsf82.mp3",
+  "Seeking justice": "https://assets.yesy.site/f/other/2026/11/1pv2i2xs.mp3",
+  "Running together": "https://assets.yesy.site/f/other/2026/11/c3ap5gpu.mp3",
+  "Fresh night": "https://assets.yesy.site/f/other/2026/11/x1ja5zkp.mp3",
+  "Freshen up": "https://assets.yesy.site/f/other/2026/11/rb050kpv.mp3",
+  "Symphonia": "https://assets.yesy.site/f/other/2026/11/j8zux1zc.mp3",
+  "All about that guitar": "https://assets.yesy.site/f/other/2026/11/9x4rfj1x.mp3"
+};
+
+const tracks = [
+  // 霸总赛道
+  { cat: "霸总赛道", icon: "💼", color: "#e94560", name: "Fame game", style: "电子浩室风格",
+    desc: "8个霸总剧组有6个都用了它，前奏3秒切入低音脉冲，完美适配男主开豪车出场。BPM128，3秒进主旋律，重低音贯穿全曲。" },
+  { cat: "霸总赛道", icon: "💼", color: "#e94560", name: "Taj mahal lounge", style: "爵士氛围",
+    desc: "甜宠霸总必备，被称为\"暧昧拉扯天花板\"。萨克斯慵懒婉转，节奏舒缓留白足，壁咚名场面、眼神拉丝对视的首选。" },
+  { cat: "霸总赛道", icon: "💼", color: "#e94560", name: "Flashback", style: "都市电子",
+    desc: "商战类霸总短剧首选，节奏感极强却不喧宾夺主。电子旋律搭配都市感音效，完美贴合现代商战的紧张感和精英感。" },
+
+  // 战神/逆袭赛道
+  { cat: "战神/逆袭赛道", icon: "⚔️", color: "#f39c12", name: "Ipsissimus complex", style: "史诗交响金属",
+    desc: "逆袭赛道TOP1，三段式结构完美适配：0-20秒压抑铺垫，20-40秒情绪累积，40秒后史诗级爆发。\"三十年河东三十年河西\"专属BGM。" },
+  { cat: "战神/逆袭赛道", icon: "⚔️", color: "#f39c12", name: "Flying Birds", style: "钢琴+电子",
+    desc: "隐忍中带力量的路线，钢琴旋律慢慢铺垫情绪，电子节奏逐步推进。主角复仇前夜、内心独白、彻底觉醒时刻的首选。" },
+  { cat: "战神/逆袭赛道", icon: "⚔️", color: "#f39c12", name: "Reflected nova", style: "工业摇滚",
+    desc: "动作类逆袭短剧御用款，节奏紧凑密集，鼓点强劲有力。近身打斗、绝境反杀、追车镜头、带队突围的卡点神器。" },
+
+  // 古风/虐恋赛道
+  { cat: "古风/虐恋赛道", icon: "🏮", color: "#9b59b6", name: "书生折扇画歪了", style: "古筝+弦乐",
+    desc: "古风虐恋首选，超4000部古风短剧授权。大提琴低沉婉转搭配古筝细腻柔情，误会分手、雨中跪地、吐血虐心、生死诀别必用。" },
+  { cat: "古风/虐恋赛道", icon: "🏮", color: "#9b59b6", name: "Urgency", style: "钢琴独奏",
+    desc: "古风和现代虐恋都能用的万能款，\"隐忍情绪天花板\"。极简钢琴旋律，留白充足，完全不抢演员微表情。无声胜有声。" },
+  { cat: "古风/虐恋赛道", icon: "🏮", color: "#9b59b6", name: "Hold your breath", style: "二胡+氛围电子",
+    desc: "古风创新款，现代电子与传统二胡结合，穿越类古风短剧高频选用。二胡婉转悠扬保留古风意境，电子音效适配古今联动。" },
+
+  // 悬疑/反转赛道
+  { cat: "悬疑/反转赛道", icon: "🔍", color: "#3498db", name: "Random act of kindness", style: "悬疑氛围电子",
+    desc: "悬疑类短剧闭眼入款，低频音效全程铺垫悬念，节奏张力渐强，结尾自带强悬念落点。反转短剧的\"钩子神器\"，超5000部使用。" },
+  { cat: "悬疑/反转赛道", icon: "🔍", color: "#3498db", name: "Dark Whisper", style: "氛围音效+弦乐",
+    desc: "惊悚悬疑类专属款，恐怖悬疑赛道商用授权量第一梯队。弦乐压迫感搭配细碎氛围音效，瞬间把观众拽进紧张窒息的氛围。" },
+  { cat: "悬疑/反转赛道", icon: "🔍", color: "#3498db", name: "It means i am home", style: "氛围音效+弦乐（存疑）",
+    desc: "文章标题列的是It means i am home，但正文介绍的是Dark Whisper，可能是笔误或两首不同的曲。两个都已收录搜索。" },
+
+  // 甜宠/日常赛道
+  { cat: "甜宠/日常赛道", icon: "💕", color: "#e84393", name: "Beyond", style: "清新流行电子",
+    desc: "甜宠赛道\"撒糖标配\"，年度甜宠类双料冠军，超6000部短剧授权。甜度拉满却不腻人，BPM120，5秒进入甜系主旋律。" },
+  { cat: "甜宠/日常赛道", icon: "💕", color: "#e84393", name: "A new energy", style: "吉他+钢琴",
+    desc: "治愈系甜宠BGM天花板，钢琴温柔搭配吉他细腻，旋律舒缓治愈。清晨日常、默默守护、暖心陪伴、温柔告白、双向奔赴。" },
+  { cat: "甜宠/日常赛道", icon: "💕", color: "#e84393", name: "Seeking justice", style: "ukulele+轻电子",
+    desc: "欢喜冤家类甜宠首选，ukulele灵动俏皮搭配轻电子轻快节奏。互怼生情、乌龙搞笑、俏皮互动、校园甜宠必备。" },
+
+  // 搞笑/沙雕赛道
+  { cat: "搞笑/沙雕赛道", icon: "😂", color: "#2ecc71", name: "Running together", style: "卡通爵士",
+    desc: "搞笑类短剧\"流量密码\"，搞笑类商用授权量第一，超3000部使用。魔性爵士节奏搭配搞怪音效，自带喜剧buff。" },
+  { cat: "搞笑/沙雕赛道", icon: "😂", color: "#2ecc71", name: "Fresh night", style: "搞怪电子",
+    desc: "反转喜剧类爆款BGM，电子节奏有记忆点，搭配碎片化搞怪音效。打脸名场面、搞笑反转、角色出糗、土味剧情效果翻倍。" },
+
+  // 片头/预告片赛道
+  { cat: "片头/预告片赛道", icon: "🎬", color: "#1abc9c", name: "Freshen up", style: "混合电子",
+    desc: "短剧片头标杆曲目，全年授权量第一。只有15秒，却完成了从铺垫到爆发的完整情绪递进。系列短剧固定片头首选。" },
+  { cat: "片头/预告片赛道", icon: "🎬", color: "#1abc9c", name: "Symphonia", style: "史诗电子",
+    desc: "黄金3秒开场定制爆款，前奏2秒进入强情绪主旋律，瞬间抓住用户耳朵。竖屏播放听觉习惯完美适配。" },
+  { cat: "片头/预告片赛道", icon: "🎬", color: "#1abc9c", name: "All about that guitar", style: "打击乐+音效",
+    desc: "下集预告专用款，预告片类商用授权量第一。节奏紧张密集，鼓点层层递进，结尾自带悬疑音效，钩子感拉满。" },
+];
+
+// 分类顺序
+const catOrder = ["霸总赛道", "战神/逆袭赛道", "古风/虐恋赛道", "悬疑/反转赛道", "甜宠/日常赛道", "搞笑/沙雕赛道", "片头/预告片赛道"];
+
+function render() {
+  const container = document.getElementById("trackList");
+  let foundCount = 0;
+
+  catOrder.forEach(cat => {
+    const catTracks = tracks.filter(t => t.cat === cat);
+    const first = catTracks[0];
+
+    const catDiv = document.createElement("div");
+    catDiv.className = "category";
+
+    const header = document.createElement("div");
+    header.className = "category-header";
+    header.innerHTML = `
+      <div class="category-icon" style="background: ${first.color}20;">${first.icon}</div>
+      <div class="category-title">${cat}</div>
+      <div class="category-count">${catTracks.length} 首</div>
+    `;
+    catDiv.appendChild(header);
+
+    catTracks.forEach((t, i) => {
+      const card = document.createElement("div");
+      card.className = "track-card";
+
+      const isFound = window.trackUrls && window.trackUrls[t.name];
+      if (isFound) foundCount++;
+
+      let audioHtml = "";
+      let statusHtml = "";
+      let missingNote = "";
+
+      if (isFound) {
+        audioHtml = `<audio controls preload="none"><source src="${window.trackUrls[t.name]}" type="audio/mpeg">您的浏览器不支持音频播放</audio>`;
+        statusHtml = `<span class="track-status status-found">可播放</span>`;
+      } else {
+        statusHtml = `<span class="track-status status-missing">未找到</span>`;
+        missingNote = `<div class="missing-note">⚠️ 暂未找到公开可下载的音频源，建议前往曲多多官网 (haifanwu.com) 购买商用授权</div>`;
+      }
+
+      card.innerHTML = `
+        <div class="track-info">
+          <div class="track-num">${i+1}</div>
+          <div class="track-meta">
+            <div class="track-name">${t.name}</div>
+            <div class="track-style">${t.style}</div>
+          </div>
+          ${statusHtml}
+        </div>
+        ${audioHtml}
+        <div class="track-desc">${t.desc}</div>
+        ${missingNote}
+      `;
+      catDiv.appendChild(card);
+    });
+
+    container.appendChild(catDiv);
+  });
+
+  document.getElementById("foundCount").textContent = foundCount;
+}
+
+render();
+</script>
+</body>
+</html>
